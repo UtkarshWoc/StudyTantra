@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
@@ -183,9 +183,11 @@ const PdfViewer = ({ fileUrl, page = 1, onPageChange, onSelectionAction }) => {
   };
 
   // Compute page width for rendering (fallback to 600 if container width is still measuring)
-  const computedPageWidth = width > 0
-    ? Math.max(260, Math.floor((width - 40) * scale))
-    : Math.max(260, Math.floor(((containerRef.current?.clientWidth || 600) - 40) * scale));
+  // Using useMemo to avoid accessing ref during render
+  const computedPageWidth = useMemo(() => {
+    const fallbackWidth = width > 0 ? width : 600;
+    return Math.max(260, Math.floor((fallbackWidth - 40) * scale));
+  }, [width, scale]);
 
   return (
     <div className="flex flex-col h-full min-h-0">

@@ -33,6 +33,7 @@ describe('QuizEngine', () => {
   });
 
   it('gets feedback from the server and submits answers for grading', async () => {
+    // This test involves multiple async user interactions and API calls; give it more time
     const user = userEvent.setup();
     checkQuizAnswer
       .mockResolvedValueOnce({ correct: true, correctAnswer: 'Paris', explanation: 'Paris is the capital.' })

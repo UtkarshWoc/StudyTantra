@@ -95,7 +95,7 @@ const DocumentDetails = () => {
   const { id } = useParams();
 
   const { data: document, isLoading, isError } = useDocument(id);
-  const { url: fileUrl, blob: fileBlob, isError: fileFailed } = useDocumentFileUrl(id);
+  const { url: fileUrl, isError: fileFailed } = useDocumentFileUrl(id);
   const reprocess = useReprocessDocument(id);
   const explain = useExplainSelection(id);
   const makeFlashcard = useFlashcardFromSelection(id);
